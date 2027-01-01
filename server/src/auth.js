@@ -2,8 +2,9 @@ import {Router} from 'express'
 import crypto from 'node:crypto'
 import {sql} from './db.js'
 const {TOKEN_KEY='',APP_URL,GITHUB_CLIENT_ID:id,GITHUB_CLIENT_SECRET:secret}=process.env
-if(!/^[0-9a-f]{64}$/i.test(TOKEN_KEY))throw new Error('TOKEN_KEY must be 64 hex characters')
-const key=Buffer.from(TOKEN_KEY,'hex'),hash=v=>crypto.createHash('sha256').update(v).digest('hex')
+const key=/^[0-9a-f]{64}$/i.test(TOKEN_KEY)?Buffer.from(TOKEN_KEY,'hex'):Buffer.from(TOKEN_KEY,'base64')
+if(key.length!==32)throw new Error('TOKEN_KEY must be a 32-byte secret (64 hex characters or base64)')
+const hash=v=>crypto.createHash('sha256').update(v).digest('hex')
 const seal=t=>{if(!t)return null;const iv=crypto.randomBytes(12),c=crypto.createCipheriv('aes-256-gcm',key,iv),d=Buffer.concat([c.update(t,'utf8'),c.final()]);return Buffer.concat([iv,c.getAuthTag(),d]).toString('base64')}
 const open=s=>{const b=Buffer.from(s,'base64'),d=crypto.createDecipheriv('aes-256-gcm',key,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8')}
 const cookie=(req,n)=>req.headers.cookie?.split('; ').find(c=>c.startsWith(n+'='))?.slice(n.length+1)
