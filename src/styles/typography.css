@@ -1,0 +1,8 @@
+body,.page{font:14px/1.5 Inter,system-ui,sans-serif}
+h1,h2,.brand{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(40px,4vw,48px)}section h1{font-size:clamp(48px,6vw,76px)}
+h2{font-size:clamp(26px,2.5vw,32px);margin:28px 0 12px}
+.panel h2{font:600 20px Inter,sans-serif}
+nav{font-size:13px;font-weight:500}
+.mono{font:500 11px 'IBM Plex Mono',monospace;opacity:.8}
+.brand{font-size:28px;display:flex;gap:8px;align-items:center}

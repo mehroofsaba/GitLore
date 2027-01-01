@@ -1,0 +1,2 @@
+{"name":"gitlore-server","private":true,"type":"module","scripts":{"test":"node --test src/model.test.js","dev":"node --env-file=.env --watch src/index.js","start":"node --env-file=.env src/index.js"},
+"dependencies":{"express":"^5.0.1","express-rate-limit":"^7.5.0","pg":"^8.13.1"}}

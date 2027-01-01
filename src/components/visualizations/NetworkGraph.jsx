@@ -1,0 +1,3 @@
+import {Link} from 'react-router-dom'
+export function NetworkGraph({people,repo}){return <svg viewBox="0 0 400 240" role="img" aria-label="Top contributors">{people.map((p,i)=>{const a=i/people.length*6.283,x=200+Math.cos(a)*150,y=120+Math.sin(a)*90
+ return <g key={p.id}><line x1="200" y1="120" x2={x} y2={y} stroke="var(--accent)"/><Link to={`/r/${repo}/connections?user=${p.login}`}><image href={p.avatar_url} x={x-16} y={y-16} width="32" height="32" style={{clipPath:'circle()'}}><title>{p.login}</title></image></Link></g>})}<circle cx="200" cy="120" r="28" fill="var(--raised)"/><text x="200" y="124" textAnchor="middle">{repo.split('/')[1]}</text></svg>}

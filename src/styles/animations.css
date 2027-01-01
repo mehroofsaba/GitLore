@@ -1,0 +1,4 @@
+.sidebar{transition:width .25s,transform .25s,visibility .25s}
+.pulse{height:14px;margin:10px 0;background:var(--raised);border-radius:4px;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
