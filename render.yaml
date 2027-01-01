@@ -1,10 +1,3 @@
-databases:
-  - name: gitlore-db
-    plan: free
-    region: singapore
-    databaseName: gitlore
-    user: gitlore
-
 services:
   - type: web
     name: gitlore
@@ -22,9 +15,7 @@ services:
       - key: APP_URL
         sync: false
       - key: DATABASE_URL
-        fromDatabase:
-          name: gitlore-db
-          property: connectionString
+        sync: false
       - key: TOKEN_KEY
         generateValue: true
       - key: GITHUB_CLIENT_ID
