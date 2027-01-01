@@ -52,3 +52,4 @@ test('ignores reviews without an author instead of failing', () => {
   ]}})
   assert.deepEqual(model.reviews,[])
 })
+
