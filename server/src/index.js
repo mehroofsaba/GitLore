@@ -8,6 +8,7 @@ import {proxy} from './github.js'
 import {webhook} from './webhooks.js'
 import {model} from './model.js'
 const app=express(),{APP_URL,PORT=4000}=process.env
+app.set('trust proxy',1)
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../')
 app.get('/healthz',(req,res)=>res.status(200).json({status:'ok'}))
 app.post('/api/webhooks/github',express.raw({type:'*/*',limit:'5mb'}),webhook)
