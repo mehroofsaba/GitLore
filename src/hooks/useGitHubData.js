@@ -1,7 +1,7 @@
 import {useInfiniteQuery} from '@tanstack/react-query'
 import {gh} from '../core'
 export function toEvent(type,x,repo){const pr=x.pull_request
- return {id:`${type}-${x.id||x.sha}`,type,repo,number:x.number,title:x.name||x.title||x.commit?.message.split('\n')[0]||x.tag_name,date:x.published_at||x.created_at||x.commit?.author.date,
+ return {id:`${type}-${x.id||x.sha}`,type,repo,number:x.number,title:x.name||x.title||x.commit?.message.split('\n')[0]||x.tag_name,date:x.published_at||x.created_at||x.commit?.author?.date,
  body:x.body||x.commit?.message||'',url:x.html_url,user:x.author?.login||x.user?.login,status:type==='pull request'?(x.merged_at||pr?.merged_at?'merged':x.state):x.state}}
 export function usePages(path){const q=useInfiniteQuery({queryKey:['pages',path],initialPageParam:1,retry:false,staleTime:6e5,
  queryFn:({pageParam})=>gh(`${path}${path.includes('?')?'&':'?'}per_page=100&page=${pageParam}`),getNextPageParam:(last,all)=>last.length===100?all.length+1:undefined})
