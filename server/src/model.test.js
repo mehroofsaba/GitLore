@@ -25,7 +25,7 @@ test('calculates the median correctly for an even number of merged pull requests
     pullRequest({createdAt:'2026-01-01T00:00:00Z',mergedAt:'2026-01-02T00:00:00Z'}),
     pullRequest({createdAt:'2026-01-01T00:00:00Z',mergedAt:'2026-01-05T00:00:00Z'})
   ]}})
-  assert.equal(model.summary.medianDaysToMerge,3)
+  assert.equal(model.summary.medianDaysToMerge,2.5)
 })
 
 test('returns a null merge median when no pull requests have merged', () => {
@@ -52,3 +52,4 @@ test('ignores reviews without an author instead of failing', () => {
   ]}})
   assert.deepEqual(model.reviews,[])
 })
+
