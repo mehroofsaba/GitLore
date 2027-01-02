@@ -171,6 +171,10 @@ docker-compose.yml Local PostgreSQL service
 - Connections uses contributor, review, and public activity data available to the configured GitHub identity. It is not a complete record of every collaboration.
 - This repository is configured for local development. Production deployment requires production-grade secrets, database credentials, HTTPS, and a deployment-specific GitHub App configuration.
 
+## Support
+
+For questions, feedback, or help with GitLore, contact **mehroofsaba2@gmail.com**.
+
 ## License
 
 No license has been added yet. Unless a license is added, the source remains under the default copyright terms; do not assume it is open for reuse.
